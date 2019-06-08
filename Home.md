@@ -5,6 +5,6 @@ Here you will find a guide on how to run the respective programs to get similar 
 * [3D Model](https://github.com/pdoan017/saturnWheel/wiki/3D-Model)
   * [Autodesk Fusion 360]()
 * [Flow Simulation](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation)
-  * [Linux]()
-  * [OpenFOAM]()
+  * [Linux](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#linux)
+  * [OpenFOAM](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#openfoam)
 * [Real-Time Algorithm]()
