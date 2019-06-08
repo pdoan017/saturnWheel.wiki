@@ -1,5 +1,29 @@
 # pHacktory - Saturn Wheel - Flow Simulation
 
+Opening the folder `01-Sim` will have the different case studies organized within their own respective folders.
+```
+01-Sim
+--> sphereHalf
+--> sphereQuad
+--> default
+--> config1a
+--> config1b
+```
+
+`sphereHalf` and `sphereQuad` are test cases when trying to figure out if the flow simulation is working with the specified parameters, without the sacrifice of waiting lengthy periods for a conversion in the solution to come.
+
+Then there are the case studies using the entire 3D model within the flow simulation.
+* [default](https://github.com/pdoan017/saturnWheel/blob/master/01-Sim/default/default.png) - all external structure is extended open
+* [config1a](https://github.com/pdoan017/saturnWheel/blob/master/01-Sim/config1a/config1a.png) - one of the bottom structures is retracted; the rest is extended open
+* [config1b](https://github.com/pdoan017/saturnWheel/blob/master/01-Sim/config1b/config1b.png) - two adjacent bottom structures are retracted; the rest is extended open
+
+Refer to the [3D model](https://github.com/pdoan017/saturnWheel/wiki/3D-Model) for better clarification
+
 ## Linux
 
+While deciding on a flow simulation software, [OpenFOAM](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#openfoam) seemed to fit the needs of this project. However, the downside is that the software only runs on a Unix based operating system. Fortunately, Microsoft offers a way to obtain native Unix environment on Windows 10 (eg. [Ubuntu](https://www.microsoft.com/en-ca/p/ubuntu/9nblggh4msv6?activetab=pivot%3Aoverviewtab)). Thankfully, this has greatly reduced the clutter of using a virtual machine box to get a Unix environment on a Windows operating system. 
+
 ## OpenFOAM
+Website: [https://openfoam.org/](https://openfoam.org/)
+
+The website has a wonderful guide of installing OpenFOAM, so go check it out. The version used for this project is OpenFOAM 6.
