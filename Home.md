@@ -1,4 +1,4 @@
-# pHacktory - Saturn Wheel Project
+# pHacktory - Saturn Wheel
 Welcome to the Wiki, where all things will be explained in due time.
 
 Here you will find a guide on how to run the respective programs to get similar results to ours. See the programs and links below:
