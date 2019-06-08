@@ -7,4 +7,6 @@ Here you will find a guide on how to run the respective programs to get similar 
 * [Flow Simulation](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation)
   * [Linux](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#linux)
   * [OpenFOAM](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#openfoam)
+* Hardware
+  * Arduino
 * [Real-Time Algorithm]()
