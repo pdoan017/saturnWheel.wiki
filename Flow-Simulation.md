@@ -28,12 +28,30 @@ Website: [https://openfoam.org/](https://openfoam.org/)
 
 The website has a wonderful guide of installing OpenFOAM, so go check it out. The version used for this project is OpenFOAM 6.
 
-## How to Run Simulation
+## How to Run a Simulation
 For this example, I will be trying to run the simulation for the default configuration.
 
-And for Windows users who are using the native Unix environment from Microsoft, make sure that Xming is running in the background so that the Unix OS can communicate with the Windows' display.
+### First Things First
+For Windows users who are using the native Unix environment from Microsoft, make sure that Xming is running in the background so that the Unix OS can communicate with the Windows' display.
 
-To run one of the simulations on this repository, navigate to the wanted folder location.
+Navigate to the folder where the repository is located.
 ```Unix Assembly
 user@device:~$ cd <path-to-repository>/01-Sim/default/
 ```
+
+Currently in this folder, the final simulation results are stored. You will identify it by the folder name, which is a number that is not 0 (eg. 7600 in the default folder). We want to run the simulation from time 0, otherwise the simulation will pick with the numbers simulated from latest existing time (eg. 7600). To reset to 0,
+
+Run the Allclean script
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ ./Allclean
+```
+
+### Building the Building Blocks
+As the title suggests, we will be generating the 3D grid for the simulation to occur in. This 3D grid is defined by the file `/<path-to-repository>/01-Sim/default/system/blockMeshDict`, where the following is defined:
+* Orientation of the X-Y-Z axes
+* The size of the block space
+* How many cells
+* Boundary definitions
+
+Run blockMesh.
+
