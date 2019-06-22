@@ -47,11 +47,37 @@ user@device:/<path-to-repository>/01-Sim/default/$ ./Allclean
 ```
 
 ### Building the Building Blocks
-As the title suggests, we will be generating the 3D grid for the simulation to occur in. This 3D grid is defined by the file `/<path-to-repository>/01-Sim/default/system/blockMeshDict`, where the following is defined:
+As the title suggests, we will be generating the 3D grid for the simulation to occur in. This is done by using the openFoam script, blockMesh. This 3D grid is defined by the file `/<path-to-repository>/01-Sim/default/system/blockMeshDict`, where the following is defined:
 * Orientation of the X-Y-Z axes
 * The size of the block space
 * How many cells
 * Boundary definitions
 
-Run blockMesh.
+blockMesh will read the file and if no issues were found, would generate the 3D grid.
 
+Run blockMesh.
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ blockMesh
+```
+
+### Forming the Form
+Forming the spacecraft within the simulation requires generating the surfaces of the spacecraft. This is done by using the openFoam script snappyHexMesh. This function uses the newly generated block mesh and the file `/<path-to-repository>/01-Sim/default/edges.vtk`, which defines the edges of the 3D model, to generate the surfaces. The surfaces and its resolution is defined by the file `/<path-to-repository>/01-Sim/default/system/snappyHexMeshDict`
+
+Run snappyHexMesh
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ snappyHexMesh
+```
+
+If errors occur while the snappyHexMesh script was running, we can ignore it for now.
+
+### Simulating the Simulation
+We can now begin to simulate. This is done by running the openFoam script simpleFoam. We will add the necessary options to monitor the state of the simulation.
+
+Run paraFoam.
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ simpleFoam > log &
+```
+
+The `> log` option puts all the simpleFoam outputs into a file named "log". And then `&` will run the simulation script in the background. Now wait until the file `/<path-to-repository>/01-Sim/default/postProcessing/residuals/0/residuals.dat` is generated. This file records the residuals from the calculations done for each iteration.
+
+Run simpleFoam.
