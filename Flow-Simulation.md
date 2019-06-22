@@ -23,8 +23,7 @@ Refer to the [3D model](https://github.com/pdoan017/saturnWheel/wiki/3D-Model) f
 
 While deciding on a flow simulation software, [OpenFOAM](https://github.com/pdoan017/saturnWheel/wiki/Flow-Simulation#openfoam) seemed to fit the needs of this project. However, the downside is that the software only runs on a Unix based operating system. Fortunately, Microsoft offers a way to obtain native Unix environment on Windows 10 (eg. [Ubuntu](https://www.microsoft.com/en-ca/p/ubuntu/9nblggh4msv6?activetab=pivot%3Aoverviewtab)). Thankfully, this has greatly reduced the clutter of using a virtual machine box to get a Unix environment on a Windows operating system. 
 
-## OpenFOAM
-Website: [https://openfoam.org/](https://openfoam.org/)
+## [OpenFOAM](https://openfoam.org/)
 
 The website has a wonderful guide of installing OpenFOAM, so go check it out. The version used for this project is OpenFOAM 6.
 
