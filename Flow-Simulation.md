@@ -65,7 +65,7 @@ Forming the spacecraft within the simulation requires generating the surfaces of
 
 Run snappyHexMesh
 ```Unix Assembly
-user@device:/<path-to-repository>/01-Sim/default/$ snappyHexMesh
+user@device:/<path-to-repository>/01-Sim/default/$ snappyHexMesh -overwrite
 ```
 
 If errors occur while the snappyHexMesh script was running, we can ignore it for now.
@@ -73,11 +73,27 @@ If errors occur while the snappyHexMesh script was running, we can ignore it for
 ### Simulating the Simulation
 We can now begin to simulate. This is done by running the openFoam script simpleFoam. We will add the necessary options to monitor the state of the simulation.
 
-Run paraFoam.
+Run simpleFoam.
 ```Unix Assembly
 user@device:/<path-to-repository>/01-Sim/default/$ simpleFoam > log &
 ```
 
 The `> log` option puts all the simpleFoam outputs into a file named "log". And then `&` will run the simulation script in the background. Now wait until the file `/<path-to-repository>/01-Sim/default/postProcessing/residuals/0/residuals.dat` is generated. This file records the residuals from the calculations done for each iteration.
 
-Run simpleFoam.
+Run foamMonitor.
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ foamMonitor -l postProcessing/residuals/0/residuals.dat
+```
+
+This will launch a window that will plot the residuals vs time on a logarithmic graph (hence the `-l` option). We will wait until all the residuals either decrease pass the threshold set in the file `/<path-to-repository>/01-Sim/default/system/controlDict`, or until the residuals remain constant-ish (ie. horizontal line).
+
+To stop the simulation, exit the foamMonitor windows and stop executing the foreground program by pressing `Ctrl+C` in the command line. Bring the simpleFoam job to the foreground by running:
+
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ fg
+```
+
+Stop executing the foreground program by pressing `Ctrl+C` in the command line.
+
+### Reap the Results
+Let us view the final results. Start paraFoam, the program that 
