@@ -27,3 +27,13 @@ While deciding on a flow simulation software, [OpenFOAM](https://github.com/pdoa
 Website: [https://openfoam.org/](https://openfoam.org/)
 
 The website has a wonderful guide of installing OpenFOAM, so go check it out. The version used for this project is OpenFOAM 6.
+
+## How to Run Simulation
+For this example, I will be trying to run the simulation for the default configuration.
+
+And for Windows users who are using the native Unix environment from Microsoft, make sure that Xming is running in the background so that the Unix OS can communicate with the Windows' display.
+
+To run one of the simulations on this repository, navigate to the wanted folder location.
+```Unix Assembly
+user@device:~$ cd <path-to-repository>/01-Sim/default/
+```
