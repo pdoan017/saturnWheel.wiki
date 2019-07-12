@@ -95,4 +95,10 @@ user@device:/<path-to-repository>/01-Sim/default/$ fg
 Stop executing the foreground program by pressing `Ctrl+C` in the command line.
 
 ### Reap the Results
-Let us view the final results. Start paraFoam, the program that 
+Let us view the final results. Start paraFoam, the tool that allows you to visualize the simulation results.
+
+```Unix Assembly
+user@device:/<path-to-repository>/01-Sim/default/$ parafoam
+
+
+```
