@@ -84,7 +84,15 @@ Run foamMonitor.
 user@device:/<path-to-repository>/01-Sim/default/$ foamMonitor -l postProcessing/residuals/0/residuals.dat
 ```
 
-This will launch a window that will plot the residuals vs time on a logarithmic graph (hence the `-l` option). We will wait until all the residuals either decrease pass the threshold set in the file `/<path-to-repository>/01-Sim/default/system/controlDict`, or until the residuals remain constant-ish (ie. horizontal line).
+This will launch a window that will plot the residuals vs time on a logarithmic graph (hence the `-l` option). We will wait until all the residuals either decrease pass the threshold set in the file `/<path-to-repository>/01-Sim/default/system/controlDict`, which the program will output the following message:
+
+```Unix Assembly
+
+```
+
+Otherwise, we can stop the simulation short when the residuals remain constant-ish (ie. horizontal line). This would look something like the graph below.
+
+
 
 To stop the simulation, exit the foamMonitor windows and stop executing the foreground program by pressing `Ctrl+C` in the command line. Bring the simpleFoam job to the foreground by running:
 
@@ -99,6 +107,4 @@ Let us view the final results. Start paraFoam, the tool that allows you to visua
 
 ```Unix Assembly
 user@device:/<path-to-repository>/01-Sim/default/$ parafoam
-
-
 ```
